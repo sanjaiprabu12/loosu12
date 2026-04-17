@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oakridge International School | Excellence in Education</title>
+    <style>
+        /* =========================================
+           1. CORE STYLES & VARIABLES
+        ========================================= */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Open+Sans:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-color: #003366;
+            --accent-color: #005bb5;
+            --bg-light: #ffffff;
+            --bg-gray: #f8f9fa;
+            --text-dark: #333333;
+            --text-light: #666666;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Open Sans', sans-serif; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+
+        /* =========================================
+           2. NAVIGATION BAR
+        ========================================= */
+        header { background-color: #ffffff; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+        .logo span { color: #e6b800; }
+
+        .menu-toggle { display: none; font-size: 2rem; cursor: pointer; color: var(--primary-color); }
+
+        nav ul { list-style: none; display: flex; gap: 2rem; align-items: center; }
+        nav a { color: var(--text-dark); text-decoration: none; font-weight: 600; transition: color 0.3s; cursor: pointer; }
+        nav a:hover { color: var(--accent-color); }
+
+        .auth-link { color: var(--primary-color); font-weight: 700; border: 1.5px solid var(--primary-color); padding: 5px 15px; border-radius: 20px; transition: 0.3s; display: inline-block; }
+        .auth-link:hover { background-color: var(--primary-color); color: white; }
+
+        .btn { background-color: var(--accent-color); color: white; padding: 0.8rem 1.5rem; border: none; font-weight: bold; cursor: pointer; border-radius: 4px; text-decoration: none; display: inline-block; text-align: center; transition: background 0.3s, transform 0.2s; }
+        .btn:hover { background-color: var(--primary-color); transform: translateY(-2px); }
+
+        /* =========================================
+           3. MAIN SECTIONS
+        ========================================= */
+        .hero { height: 100vh; background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1470&auto=format&fit=crop') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; margin-top: 60px; color: white; }
+        .hero h1 { font-size: 4rem; margin-bottom: 15px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; max-width: 700px; color: #e0e0e0; }
+
+        section { padding: 5rem 5%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--primary-color); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+        .card { background-color: white; padding: 2.5rem; border-radius: 8px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s; border-bottom: 4px solid transparent; }
+        .card:hover { transform: translateY(-10px); border-bottom: 4px solid var(--primary-color); }
+        .card h3 { color: var(--primary-color); margin: 15px 0; font-size: 1.5rem; }
+
+        .pricing-card { background-color: white; padding: 3rem 2rem; text-align: center; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); display: flex; flex-direction: column; border-top: 5px solid var(--primary-color); }
+        .pricing-card.popular { border-top: 5px solid #e6b800; transform: scale(1.05); }
+        .price { font-size: 2.5rem; font-weight: bold; color: var(--primary-color); margin: 1rem 0; }
+        .price span { font-size: 1rem; color: var(--text-light); }
+        ul.features-list { list-style: none; margin: 2rem 0; color: var(--text-dark); flex-grow: 1; text-align: left; }
+        ul.features-list li { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; display: flex; align-items: center; }
+        ul.features-list li::before { content: "✓"; color: #28a745; font-weight: bold; margin-right: 10px; }
+
+        /* =========================================
+           4. MODALS (PORTAL & PAYMENT)
+        ========================================= */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 51, 102, 0.8); backdrop-filter: blur(5px); justify-content: center; align-items: center; }
+        .modal-content { background-color: white; padding: 2.5rem; border-radius: 8px; width: 90%; max-width: 450px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .close-btn { position: absolute; top: 15px; right: 20px; color: var(--text-light); font-size: 28px; font-weight: bold; cursor: pointer; transition: color 0.3s; }
+        .close-btn:hover { color: var(--primary-color); }
+
+        .auth-tabs { display: flex; margin-bottom: 1.5rem; border-bottom: 1px solid #eee; }
+        .auth-tab { flex: 1; text-align: center; padding: 10px; cursor: pointer; color: var(--text-light); font-weight: bold; transition: 0.3s; }
+        .auth-tab.active { color: var(--primary-color); border-bottom: 2px solid var(--primary-color); }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+
+        .form-group { margin-bottom: 1.2rem; text-align: left; }
+        .form-group label { display: block; margin-bottom: 0.4rem; color: var(--text-dark); font-size: 0.9rem; font-weight: 600; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+        .form-group input:focus { outline: none; border-color: var(--primary-color); }
+        .btn-full { width: 100%; margin-top: 1rem; }
+
+        .payment-content { text-align: center; }
+        .order-summary { background: var(--bg-gray); padding: 1.5rem; border-radius: 6px; margin-bottom: 1.5rem; border: 1px dashed #ccc; }
+        .order-summary h3 { font-size: 1.5rem; color: var(--primary-color); }
+        .order-summary p { font-size: 1.5rem; color: var(--text-dark); font-weight: bold; margin-top: 5px; }
+        .payment-methods { display: flex; flex-direction: column; gap: 10px; }
+        .pay-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; font-size: 1.1rem; font-weight: bold; border-radius: 6px; cursor: pointer; border: none; transition: 0.3s; color: white; }
+        .gpay-btn { background-color: #ffffff; color: #3c4043; border: 1px solid #dadce0; }
+        .phonepe-btn { background-color: #5f259f; color: white; }
+        .card-btn { background-color: #333; color: white; }
+        .qr-section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; }
+        .qr-section img { width: 150px; border-radius: 8px; margin-top: 10px; border: 2px solid #ccc; }
+
+        footer { background-color: var(--primary-color); color: white; text-align: center; padding: 3rem 5%; }
+        footer p { color: #d0d0d0; }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .pricing-card.popular { transform: scale(1); }
+            nav { width: 100%; position: absolute; top: 100%; left: 0; background: white; display: none; border-bottom: 2px solid var(--primary-color); }
+            nav.active { display: block; }
+            nav ul { flex-direction: column; gap: 0; }
+            nav ul li { width: 100%; text-align: center; }
+            nav ul li a { display: block; padding: 15px; border-bottom: 1px solid #eee; }
+            .auth-link { border: none; padding: 15px; border-radius: 0; }
+            .header-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">OAKRIDGE<span> ACADEMY</span></a>
+        <div class="menu-toggle" onclick="toggleMobileMenu()">☰</div>
+        <nav id="mobile-nav">
+            <ul>
+                <li><a href="#home" onclick="toggleMobileMenu()">Home</a></li>
+                <li><a href="#about" onclick="toggleMobileMenu()">About Us</a></li>
+                <li><a href="#academics" onclick="toggleMobileMenu()">Academics</a></li>
+                <li><a href="#admissions" onclick="toggleMobileMenu()">Admissions</a></li>
+                <li><a class="auth-link" onclick="openAuth('login'); toggleMobileMenu();">🎓 Portal</a></li>
+            </ul>
+        </nav>
+        <a href="#admissions" class="btn header-btn">Apply Now</a>
+    </header>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('authModal')">&times;</span>
+            <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 10px;">School Portal</h2>
+
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">New Admission</div>
+            </div>
+
+            <form id="form-login" class="auth-form active" onsubmit="handleAuth(event, 'Login')">
+                <div class="form-group">
+                    <label>Student ID or Email</label>
+                    <input type="text" placeholder="Enter ID or Email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-full">Access Portal</button>
+            </form>
+
+            <form id="form-signup" class="auth-form" onsubmit="handleAuth(event, 'Admission Request')">
+                <div class="form-group">
+                    <label>Parent's Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="+91 98765 43210" required>
+                </div>
+                <button type="submit" class="btn btn-full">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-content">
+            <span class="close-btn" onclick="closeModal('paymentModal')">&times;</span>
+            <h2 style="color: var(--primary-color); margin-bottom: 1rem;">Fee Payment</h2>
+
+            <div class="order-summary">
+                <h3 id="checkoutPlanName">Academic Term</h3>
+                <p id="checkoutPlanPrice">₹0</p>
+            </div>
+
+            <p style="margin-bottom: 15px; color: var(--text-light); text-align: left;">Select Payment Method:</p>
+
+            <div class="payment-methods">
+                <button type="button" class="pay-btn gpay-btn" onclick="processPayment('Google Pay')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="GPay"> Pay with GPay
+                </button>
+                <button type="button" class="pay-btn phonepe-btn" onclick="processPayment('PhonePe')">
+                    <strong>पे</strong> PhonePe
+                </button>
+                <button type="button" class="pay-btn card-btn" onclick="processPayment('Credit/Debit Card')">
+                    💳 Credit / Debit Card
+                </button>
+            </div>
+
+            <div class="qr-section">
+                <p style="color: var(--text-light); font-size: 0.9rem;">Or scan with any UPI App:</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=schoolvpa@upi&pn=OakridgeAcademy&cu=INR" alt="UPI QR Code">
+            </div>
+        </div>
+    </div>
+
+    <section id="home" class="hero">
+        <h1>Empowering the Leaders of Tomorrow</h1>
+        <p>Excellence in education, world-class facilities, and a community dedicated to your child's success.</p>
+        <button type="button" onclick="openAuth('signup')" class="btn" style="font-size: 1.1rem; padding: 1rem 2rem;">Start Admission Process</button>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Why Choose Oakridge?</h2>
+        <div class="grid">
+            <div class="card">
+                <h2 style="font-size: 3rem;">🏫</h2>
+                <h3>Modern Classrooms</h3>
+                <p>Smart boards, science labs, and digitally enabled learning environments.</p>
+            </div>
+            <div class="card">
+                <h2 style="font-size: 3rem;">🛡️</h2>
+                <h3>Safe & Secure Campus</h3>
+                <p>24/7 CCTV surveillance, restricted access, and full-time medical staff.</p>
+            </div>
+            <div class="card">
+                <h2 style="font-size: 3rem;">👩‍🏫</h2>
+                <h3>Expert Faculty</h3>
+                <p>Our highly qualified and passionate teachers provide personalized attention.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="academics" style="background-color: var(--bg-gray);">
+        <h2 class="section-title">Our Academic Programs</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🎒 Primary School (Grades 1-5)</h3>
+                <p>Building a strong foundation in reading, math, and social skills.</p>
+            </div>
+            <div class="card">
+                <h3>📚 Middle School (Grades 6-8)</h3>
+                <p>Encouraging critical thinking to prepare students for higher-level academics.</p>
+            </div>
+            <div class="card">
+                <h3>🎓 High School (Grades 9-12)</h3>
+                <p>Rigorous board preparation, counseling, and leadership development.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="admissions">
+        <h2 class="section-title">Admissions & Term Fees</h2>
+        <div class="grid">
+            <div class="pricing-card">
+                <h3 class="plan-title">Primary School</h3>
+                <div class="price plan-price">₹15,000<span>/term</span></div>
+                <ul class="features-list">
+                    <li>Core Subjects & Languages</li>
+                    <li>Library & Computer Lab access</li>
+                    <li>Basic Extracurriculars</li>
+                </ul>
+                <button type="button" class="btn select-plan-btn">Pay Term Fee</button>
+            </div>
+            <div class="pricing-card popular">
+                <h3 class="plan-title" style="color: #e6b800;">Middle School</h3>
+                <div class="price plan-price">₹22,500<span>/term</span></div>
+                <ul class="features-list">
+                    <li>Advanced Science & Math Labs</li>
+                    <li>Sports & Arts Clubs included</li>
+                    <li>Weekly Counseling Sessions</li>
+                </ul>
+                <button type="button" class="btn select-plan-btn">Pay Term Fee</button>
+            </div>
+            <div class="pricing-card">
+                <h3 class="plan-title">High School</h3>
+                <div class="price plan-price">₹30,000<span>/term</span></div>
+                <ul class="features-list">
+                    <li>Board Exam Preparation</li>
+                    <li>University Placement Counseling</li>
+                    <li>Leadership & Tech Programs</li>
+                </ul>
+                <button type="button" class="btn select-plan-btn">Pay Term Fee</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="margin-bottom: 1rem;">OAKRIDGE ACADEMY</h2>
+        <p>Email: admissions@oakridge.edu | Phone: (555) 987-6543</p>
+        <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.7;">&copy; 2024 Oakridge International School. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const nav = document.getElementById("mobile-nav");
+            if (window.innerWidth <= 768) { nav.classList.toggle("active"); }
+        }
+
+        function closeModal(modalId) { document.getElementById(modalId).style.display = "none"; }
+        window.onclick = function(event) { if (event.target.classList.contains('modal')) { event.target.style.display = "none"; } }
+
+        function openAuth(tab) {
+            document.getElementById('authModal').style.display = "flex";
+            switchAuthTab(tab);
+        }
+
+        function switchAuthTab(tab) {
+            document.getElementById('tab-login').classList.remove('active');
+            document.getElementById('tab-signup').classList.remove('active');
+            document.getElementById('form-login').classList.remove('active');
+            document.getElementById('form-signup').classList.remove('active');
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('form-' + tab).classList.add('active');
+        }
+
+        function handleAuth(event, action) {
+            event.preventDefault();
+            alert(`Success! Your ${action} request has been submitted.`);
+            closeModal('authModal');
+            event.target.reset();
+        }
+
+        const paymentModal = document.getElementById("paymentModal");
+        const checkoutPlanName = document.getElementById("checkoutPlanName");
+        const checkoutPlanPrice = document.getElementById("checkoutPlanPrice");
+
+        document.querySelectorAll('.select-plan-btn').forEach(button => {
+            button.onclick = function(e) {
+                const card = e.target.closest('.pricing-card');
+                checkoutPlanName.innerText = card.querySelector('.plan-title').innerText + " Fee";
+                checkoutPlanPrice.innerText = card.querySelector('.plan-price').innerText;
+                paymentModal.style.display = "flex";
+            }
+        });
+
+        function processPayment(method) {
+            alert(`Opening secure ${method} payment gateway for School Fees...`);
+            if((method === 'Google Pay' || method === 'PhonePe') && /Mobi|Android/i.test(navigator.userAgent)) {
+                window.location.href = "upi://pay?pa=schoolvpa@upi&pn=OakridgeAcademy&cu=INR";
+            }
+        }
+    </script>
+</body>
+</html>
